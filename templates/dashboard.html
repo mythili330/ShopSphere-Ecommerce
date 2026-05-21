@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | ShopSphere</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: #1e293b;
+        }
+
+        /* Modernized Top Nav */
+        .navbar-main {
+            background: #0f172a; /* Sleek slate-900 instead of pure heavy dark */
+            padding: 12px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+        }
+
+        .navbar-brand {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .search-container .form-control {
+            border-radius: 6px 0 0 6px;
+            border: 1px solid #334155;
+            background-color: #1e293b;
+            color: #fff;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .search-container .form-control::placeholder {
+            color: #94a3b8;
+        }
+
+        .search-container .form-control:focus {
+            background-color: #ffffff;
+            color: #0f172a;
+            border-color: #f59e0b;
+            box-shadow: none;
+        }
+
+        .search-container .btn {
+            border-radius: 0 6px 6px 0;
+            background: #f59e0b; /* Amber accent */
+            border: none;
+            color: #0f172a;
+            padding: 0 22px;
+            font-weight: 600;
+        }
+
+        .search-container .btn:hover {
+            background: #d97706;
+            color: #fff;
+        }
+
+        /* Sub Navigation Bar */
+        .sub-nav {
+            background: #1e293b; /* Slate-800 */
+            padding: 10px 0;
+            font-size: 14px;
+            border-bottom: 1px solid #334155;
+        }
+        
+        .sub-nav a {
+            color: #cbd5e1 !important;
+            text-decoration: none;
+            margin-right: 24px;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .sub-nav a:hover {
+            color: #f59e0b !important;
+        }
+
+        /* Modernized Hero Banner */
+        .hero-banner {
+            background: linear-gradient(135deg, #1e3a8a, #0f172a);
+            border-radius: 8px;
+            color: white;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-text-side {
+            padding: 50px;
+        }
+
+        .hero-img-side {
+            background: url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=600&q=80') center center;
+            background-size: cover;
+            min-height: 320px;
+        }
+
+        /* Modern Rounded Utility Cards */
+        .utility-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            transition: all 0.2s ease-in-out;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .utility-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            border-color: #cbd5e1;
+            color: inherit;
+        }
+
+        .utility-card .icon-box {
+            width: 48px;
+            height: 48px;
+            background: #eff6ff;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2563eb;
+            font-size: 20px;
+        }
+
+        /* Deal & Product Grid Layouts */
+        .deal-widget {
+            background: #ffffff;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            padding: 24px;
+            height: 100%;
+        }
+
+        .deal-img-wrapper {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 16px;
+            border-radius: 6px;
+            background: #f8fafc;
+        }
+
+        .deal-img-wrapper img {
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .deal-widget:hover .deal-img-wrapper img {
+            transform: scale(1.03);
+        }
+
+        .product-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            transition: all 0.2s ease-in-out;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px -3px rgba(0, 0, 0, 0.08);
+        }
+
+        .product-img-container {
+            height: 200px;
+            padding: 16px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-card img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        .product-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #0f172a;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .badge-rating {
+            background-color: #15803d;
+            color: white;
+            font-size: 12px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        /* Footer Aesthetics */
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            font-size: 14px;
+            border-top: 1px solid #1e293b;
+        }
+
+        footer a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.15s ease;
+        }
+
+        footer a:hover {
+            color: #f59e0b;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PRIMARY NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-main">
+        <div class="container">
+            <a class="navbar-brand text-white d-flex align-items-center" href="/dashboard">
+                <i class="fa-solid fa-basket-shopping text-warning me-2"></i>ShopSphere
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <!-- Global Search Bar Form Routing -->
+                <form action="/products" method="GET" class="search-container d-flex flex-grow-1 mx-lg-4 my-2 my-lg-0">
+                    <input class="form-control" type="search" name="search" placeholder="Search for products, brands and more">
+                    <button class="btn" type="submit">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </form>
+
+                <!-- Clean, Unified Action Links -->
+                <ul class="navbar-nav align-items-center gap-2">
+                    <li class="nav-item me-2">
+                        <span class="nav-link text-white p-0">
+                            <small class="d-block text-muted" style="font-size: 11px;">Hello,</small>
+                            <strong class="text-warning">{{ user }}</strong>
+                        </span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white px-3 d-flex align-items-center" href="/products">
+                            <i class="fa-solid fa-tags me-1.5 text-muted"></i> Products
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white position-relative px-3 d-flex align-items-center" href="/cart">
+                            <i class="fa-solid fa-cart-shopping fs-5 me-1"></i>
+                            <span class="ms-1 d-lg-none">Cart</span>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-outline-light btn-sm px-3" href="/logout">
+                            <i class="fa-solid fa-power-off me-1"></i> Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- INTERLINKED CATEGORY SUB-NAV -->
+    <div class="sub-nav d-none d-md-block">
+        <div class="container d-flex align-items-center">
+            <a href="/products"><i class="fa-solid fa-bars me-1"></i> All Categories</a>
+            <a href="/products?category=mobiles"><i class="fa-solid fa-mobile-screen-button me-1"></i> Mobiles</a>
+            <a href="/products?category=fashion"><i class="fa-solid fa-shirt me-1"></i> Fashion</a>
+            <a href="/products?category=electronics"><i class="fa-solid fa-laptop me-1"></i> Electronics</a>
+            <a href="/products?tier=prime"><i class="fa-solid fa-bolt me-1"></i> Prime Deals</a>
+            <a href="/support" class="ms-auto me-0"><i class="fa-solid fa-headset me-1"></i> Customer Service</a>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT BODY -->
+    <div class="container mt-4">
+        
+        <!-- HERO PRESENTATION MODULE -->
+        <div class="hero-banner mb-4">
+            <div class="row g-0 align-items-center">
+                <div class="col-md-7 hero-text-side">
+                    <span class="badge bg-danger mb-3 px-3 py-2">EXCLUSIVE VISITOR DEAL</span>
+                    <h1 class="fw-bold display-6">Welcome Back, {{ user }}</h1>
+                    <p class="text-white-50 my-3">We have compiled customized pricing arrangements across multiple lifestyle and hardware product tiers based on your shopping profiles.</p>
+                    <a href="/products?filter=offers" class="btn btn-warning fw-bold px-4 py-2 text-dark mt-2">Explore My Offer Feed</a>
+                </div>
+                <div class="col-md-5 d-none d-md-block hero-img-side"></div>
+            </div>
+        </div>
+
+        <!-- LINKED MANAGEMENT ACCOUNT NODES -->
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3">
+                <a href="/orders" class="utility-card p-3 d-flex align-items-center shadow-sm">
+                    <div class="icon-box me-3"><i class="fa-solid fa-box"></i></div>
+                    <div>
+                        <h6 class="mb-0 fw-bold">Your Orders</h6>
+                        <small class="text-muted text-nowrap">Track or buy again</small>
+                    </div>
+                </a>
+            </div>
+            <div class="col-6 col-md-3">
+                <a href="/wishlist" class="utility-card p-3 d-flex align-items-center shadow-sm">
+                    <div class="icon-box me-3" style="color: #ef4444; background: #fef2f2;"><i class="fa-solid fa-heart"></i></div>
+                    <div>
+                        <h6 class="mb-0 fw-bold">Wishlist</h6>
+                        <small class="text-muted text-nowrap">Saved curated items</small>
+                    </div>
+                </a>
+            </div>
+            <div class="col-6 col-md-3">
+                <a href="/profile" class="utility-card p-3 d-flex align-items-center shadow-sm">
+                    <div class="icon-box me-3" style="color: #f59e0b; background: #fffbeb;"><i class="fa-solid fa-circle-user"></i></div>
+                    <div>
+                        <h6 class="mb-0 fw-bold">Profile Settings</h6>
+                        <small class="text-muted text-nowrap">Manage credentials</small>
+                    </div>
+                </a>
+            </div>
+            <div class="col-6 col-md-3">
+                <a href="/addresses" class="utility-card p-3 d-flex align-items-center shadow-sm">
+                    <div class="icon-box me-3" style="color: #10b981; background: #ecfdf5;"><i class="fa-solid fa-location-dot"></i></div>
+                    <div>
+                        <h6 class="mb-0 fw-bold">Addresses</h6>
+                        <small class="text-muted text-nowrap">Manage logistics nodes</small>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- PROMOTIONAL TIED GRID -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-6">
+                <div class="deal-widget shadow-sm d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h4 class="fw-bold mb-0" style="font-size: 18px;">Up to 70% Off | Electronics</h4>
+                            <a href="/products?category=electronics" class="text-primary small fw-semibold text-decoration-none">View All</a>
+                        </div>
+                        <div class="deal-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=500&q=80" alt="Electronics Portfolio">
+                        </div>
+                        <p class="text-muted small">Access flash-sale pricing structures on high-performance monitors, computing configurations, and smart peripherals.</p>
+                    </div>
+                    <a href="/products?category=electronics&discount=70" class="btn btn-dark w-100 py-2 fw-semibold">Claim Clearance Passes</a>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="deal-widget shadow-sm d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h4 class="fw-bold mb-0" style="font-size: 18px;">Seasonal Fashion Hub</h4>
+                            <a href="/products?category=fashion" class="text-primary small fw-semibold text-decoration-none">Explore Trends</a>
+                        </div>
+                        <div class="deal-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=500&q=80" alt="Fashion Trends Portfolio">
+                        </div>
+                        <p class="text-muted small">Update seasonal wardrobes with new apparel shipments featuring optimized, breathable fabric patterns.</p>
+                    </div>
+                    <a href="/products?category=fashion" class="btn btn-warning w-100 py-2 fw-semibold text-dark">Browse Lookbooks</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- TRENDING MATRICES WITH ACTION BUTTONS -->
+        <div class="bg-white p-4 rounded shadow-sm">
+            <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+                <h5 class="fw-bold mb-0"><i class="fa-solid fa-fire text-danger me-2"></i>Trending Items Picked For You</h5>
+                <a href="/products" class="btn btn-outline-primary btn-sm fw-semibold">See More Items</a>
+            </div>
+            
+            <div class="row g-3">
+                <!-- Product 1 -->
+                <div class="col-6 col-md-4">
+                    <div class="product-card h-100 p-3 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="product-img-container">
+                                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80" alt="Smart Watch Pro">
+                            </div>
+                            <h6 class="product-title mt-2 mb-1">Smart Watch Pro</h6>
+                            <div class="mb-2">
+                                <span class="badge-rating"><i class="fa-solid fa-star me-1"></i>4.8</span>
+                                <small class="text-muted ms-1">(1,420)</small>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="d-flex align-items-baseline gap-1 mt-1 mb-2">
+                                <h5 class="fw-bold mb-0 text-dark">₹2,999</h5>
+                                <del class="text-muted small">₹5,999</del>
+                                <span class="text-success small fw-bold">50% off</span>
+                            </div>
+                            <!-- Tied Action Button Form (Replace action endpoint with your back-end handler) -->
+                            <form action="/cart/add/1" method="POST">
+                                <button type="submit" class="btn btn-warning btn-sm w-100 fw-semibold text-dark">
+                                    <i class="fa-solid fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="col-6 col-md-4">
+                    <div class="product-card h-100 p-3 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="product-img-container">
+                                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80" alt="Wireless Over-Ear Headphones">
+                            </div>
+                            <h6 class="product-title mt-2 mb-1">Wireless Headphones</h6>
+                            <div class="mb-2">
+                                <span class="badge-rating"><i class="fa-solid fa-star me-1"></i>4.9</span>
+                                <small class="text-muted ms-1">(890)</small>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="d-flex align-items-baseline gap-1 mt-1 mb-2">
+                                <h5 class="fw-bold mb-0 text-dark">₹1,999</h5>
+                                <del class="text-muted small">₹3,999</del>
+                                <span class="text-success small fw-bold">50% off</span>
+                            </div>
+                            <form action="/cart/add/2" method="POST">
+                                <button type="submit" class="btn btn-warning btn-sm w-100 fw-semibold text-dark">
+                                    <i class="fa-solid fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="col-6 col-md-4">
+                    <div class="product-card h-100 p-3 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="product-img-container">
+                                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=80" alt="Performance Running Sneakers">
+                            </div>
+                            <h6 class="product-title mt-2 mb-1">AeroSport Sneakers</h6>
+                            <div class="mb-2">
+                                <span class="badge-rating"><i class="fa-solid fa-star me-1"></i>4.7</span>
+                                <small class="text-muted ms-1">(2,105)</small>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="d-flex align-items-baseline gap-1 mt-1 mb-2">
+                                <h5 class="fw-bold mb-0 text-dark">₹2,499</h5>
+                                <del class="text-muted small">₹4,999</del>
+                                <span class="text-success small fw-bold">50% off</span>
+                            </div>
+                            <form action="/cart/add/3" method="POST">
+                                <button type="submit" class="btn btn-warning btn-sm w-100 fw-semibold text-dark">
+                                    <i class="fa-solid fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- METROPOLITAN FOOTER -->
+    <footer class="text-center p-4 mt-5">
+        <div class="container">
+            <div class="row text-start py-3 d-none d-md-flex">
+                <div class="col-md-4">
+                    <h6 class="fw-bold text-white mb-3">Get to Know Us</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="/about">About ShopSphere</a></li>
+                        <li class="mb-2"><a href="/careers">Careers & Culture</a></li>
+                        <li class="mb-2"><a href="/press">Press Releases</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="fw-bold text-white mb-3">Connect with Us</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="https://facebook.com">Facebook Handles</a></li>
+                        <li class="mb-2"><a href="https://x.com">Twitter/X Nodes</a></li>
+                        <li class="mb-2"><a href="https://instagram.com">Instagram Showcases</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="fw-bold text-white mb-3">Let Us Help You</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="/profile">Your Account Core</a></li>
+                        <li class="mb-2"><a href="/returns">Returns Center Management</a></li>
+                        <li class="mb-2"><a href="/support">Help Assistance Portal</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-top border-secondary pt-3 mt-3 text-center text-muted small">
+                &copy; 2026 ShopSphere | Full Stack E-Commerce Platform Enterprise Deployment Framework.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
